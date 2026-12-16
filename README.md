@@ -84,8 +84,8 @@ This repository contains complete documentation and methodology for solving the 
 
 ```bash
 # Clone the repository
-git clone https://github.com/srikrishnadeveloper/seven-gates-ctf.git
-cd seven-gates-ctf
+git clone https://github.com/srikrishnadeveloper/google_ctf.git
+cd google_ctf
 
 # Navigate to specific gate
 cd gate-1  # or gate-2, gate-3, etc.
@@ -99,7 +99,7 @@ cat README.md
 ## 📖 Repository Structure
 
 ```
-seven-gates-ctf/
+google_ctf/
 ├── README.md                    # Main overview (this file)
 ├── SUMMARY.md                   # Complete summary
 ├── tools_used.md               # Detailed tools documentation
