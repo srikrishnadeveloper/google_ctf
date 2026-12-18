@@ -1,225 +1,80 @@
-# Seven Gates of Shells - Complete CTF Writeup
+# Seven Gates of Shell — Corrected Writeup Archive
 
+A defensive, post-event writeup archive for the **Seven Gates of Shell** CTF, with executable artifact verification for the gates whose original files are present.
 
-> **A comprehensive walkthrough of the Seven Gates of Shells CTF challenge**  
-> *Completed by: Srikrishna Developer*  
-> *Completion Date: May 27-28, 2026*
+This repository is a learning archive, not an exploit toolkit. All analysis is performed offline against completed-CTF artifacts already stored in the repository.
 
----
+## Canonical results
 
-## 🎯 Overview
+| Gate | Challenge title | Canonical flag | Evidence status |
+|---:|---|---|---|
+| 0 | Tutorial | `iFound{b3110g414}` | Narrative writeup; live service artifact unavailable |
+| 1 | The Presentation Layer | `iFound{1_4m_54n3}` | Narrative writeup; live service artifact unavailable |
+| 2 | The Quantum Scroll | `iFound{5cr0ll_15_3mpty}` | Image artifact + manual visual decoding |
+| 3 | The Extraction Vector | `iFound{Sn3kym@dlad}` | Narrative writeup + screenshots; live service artifact unavailable |
+| 4 | Son of Gaia | `iFound{v1cT0ryRoRoy@l3}` | **Executable artifact proof** |
+| 5 | The Signal and the Swarm | `iFound{n33d13_1n_4_h4y54ck}` | **Executable artifact proof** |
+| 6 | Macro Illusion | `iFound{w3_4r3_5m4r7_4p35}` | **Executable extraction proof + visual transcription** |
+| 7 | Neural Void | `iFound{hum4n_l1f3_15_7r4um471c_y37_b34u71ful}` | **Executable artifact proof** |
 
-This repository contains complete documentation and methodology for solving the **Seven Gates of Shells** CTF challenge. The challenge spans multiple cybersecurity domains including web exploitation, cryptography, reverse engineering, steganography, and forensic analysis.
+The canonical machine-readable source of truth is [`ctf-manifest.json`](ctf-manifest.json).
 
-### 🏆 Final Results
+## What the evidence proves
 
-| Gate | Challenge Title | Flag | Category | Difficulty |
-|------|-----------------|------|----------|------------|
-| 0 | Tutorial | `iFound{b3110g414}` | Introduction | ⭐ |
-| 1 | The Presentation Layer | `iFound{1_4m_54n3}` | Web Reconnaissance | ⭐⭐ |
-| 2 | The Quantum Scroll | `iFound{5cr0ll_15_3mpty}` | Cryptography | ⭐⭐⭐ |
-| 3 | The Extraction Vector | `iFound{Sn3kym@dlad}` | Web Exploitation | ⭐⭐⭐ |
-| 4 | Son of Gaia | `iFound{r3v3r53_3ng1n33}` | Reverse Engineering | ⭐⭐⭐⭐ |
-| 5 | Swarm Intelligence | `iFound{t3l3m3try_1s_k3y}` | Log Analysis | ⭐⭐⭐ |
-| 6 | Macro Illusion | `iFound{st3g0_1s_h1dd3n}` | Steganography | ⭐⭐⭐⭐ |
-| 7 | Neural Void | `iFound{f1n4l_br34kthr0ugh}` | Cryptography/Forensics | ⭐⭐⭐⭐⭐ |
+The completion screenshot [`gate question/final.png`](gate%20question/final.png) shows:
 
-**Total Completion Time:** ~6 hours  
-**Final Rank:** #1 on Leaderboard
+- solver name: **SRIKRISHNA**
+- points: **3610**
+- in-app time: **002:40:32**
+- progress: **8/8 solved**
+- the results had **not yet been announced** when the screenshot was captured
 
----
+### Evidence boundary
 
-## 🛠️ Tools & Technologies
+The repository previously claimed a final rank of **#1**. That may be true, but the repository does not currently contain a leaderboard screenshot or other final-results artifact proving it. Treat “rank #1” as **self-reported / not screenshot-evidenced**, not as an independently verified fact.
 
-### Primary Tools
-- **Browser**: Chrome DevTools, Playwright
-- **IDE**: Opencode,Windsurf/Cascade with AI assistance and Antigravity 
-- **Cryptography**: Python, CyberChef
-- **Steganography**: Steghide, Binwalk
-- **Reverse Engineering**: Ghidra, Strings, Hexdump
-- **Log Analysis**: Custom Python scripts
+Likewise, the older “about six hours” completion claim is contradicted by the in-app completion screen. The screenshot-evidenced solving time is **2:40:32**; the exact wall-clock start/end times are not preserved.
 
-### Secondary Tools
-- **Network Analysis**: Wireshark, Burp Suite concepts
-- **Forensics**: Exiftool, File analysis
-- **Documentation**: Markdown, Git
-
----
-
-## 📚 Challenge Categories
-
-### 🔍 Web Security
-- Frontend reconnaissance
-- API exploitation
-- Client-side trust abuse
-- Authorization bypass
-
-### 🔐 Cryptography
-- Pigpen cipher analysis
-- Hexadecimal encoding
-- Fernet decryption
-- SHA-256 operations
-
-### ⚙️ Reverse Engineering
-- Binary analysis
-- Disassembly techniques
-- Hidden function discovery
-- String extraction
-
-### 👀 Steganography
-- LSB extraction
-- Hidden password recovery
-- Archive decryption
-- Image analysis
-
-### 📊 Forensic Analysis
-- Log parsing
-- Frequency analysis
-- Pattern recognition
-- Data reconstruction
-
----
-
-## 🚀 Quick Start
+## Reproducing the artifact-backed solves
 
 ```bash
-# Clone the repository
-git clone https://github.com/srikrishnadeveloper/google_ctf.git
-cd google_ctf
-
-# Navigate to specific gate
-cd gate-1  # or gate-2, gate-3, etc.
-
-# View the complete solution
-cat README.md
+python3 -m pip install -r requirements.txt
+python3 scripts/verify_repo.py
 ```
 
----
+The validator streams progress and checks the manifest, artifact hashes, canonical writeups, executable solvers, provenance, and corrected evidence boundaries. Individual solvers:
 
-## 📖 Repository Structure
-
-```
-google_ctf/
-├── README.md                    # Main overview (this file)
-├── SUMMARY.md                   # Complete summary
-├── tools_used.md               # Detailed tools documentation
-├── timeline.md                  # Solving timeline
-├── assets/                      # Shared resources
-│   ├── screenshots/
-│   └── images/
-├── gate-0/                      # Tutorial gate
-├── gate-1/                      # Presentation Layer
-├── gate-2/                      # Quantum Scroll
-├── gate-3/                      # Extraction Vector
-├── gate-4/                      # Son of Gaia
-├── gate-5/                      # Swarm Intelligence
-├── gate-6/                      # Macro Illusion
-└── gate-7/                      # Neural Void
+```bash
+python3 scripts/solve_gate4.py
+python3 scripts/solve_gate5.py
+python3 scripts/solve_gate6.py
+python3 scripts/solve_gate7.py
 ```
 
----
+See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for the exact reasoning and command output expectations, and [`docs/EVIDENCE_INDEX.md`](docs/EVIDENCE_INDEX.md) for the distinction between canonical docs, screenshots, artifacts, and historical raw transcripts.
 
-## 🎓 Key Learning Outcomes
+## Important corrections made in this archive
 
-### Technical Skills Gained
-1. **Web Application Security**
-   - Understanding client-side vs server-side validation
-   - API endpoint analysis and exploitation
-   - Request tampering techniques
+| Gate | Earlier incorrect writeup claim | Corrected artifact-backed truth |
+|---|---|---|
+| 4 | Incorrect flag `iFound{r3v3r53_3ng1n33}` and XOR-style hidden-key narrative | Binary immediates decode by subtracting one byte to `iFound{v1cT0ryRoRoy@l3}` |
+| 5 | Incorrect 1,247,892 custom telemetry entries and false `iFound{t3l3m3try_1s_k3y}` | The real file is a 100,000-entry nginx access log; four `/telemetry/glyph` fragments decode to `iFound{n33d13_1n_4_h4y54ck}` |
+| 6 | Incorrect password `gaia_reveals_all_secrets123` and false `iFound{st3g0_1s_h1dd3n}` | Interleaved RGB bit-0 msb-first extraction yields `I_Am_Awesome`; the decrypted image visibly reads `iFound{w3_4r3_5m4r7_4p35}` |
+| 7 | Incorrect `iFound{f1n4l_br34kthr0ugh}` and hidden tokens inside `neural_void.bin` | `neural_void.bin` is uniform `*` bytes; its SHA-256 plus the unique fatal PIN `142857` decrypts `iFound{hum4n_l1f3_15_7r4um471c_y37_b34u71ful}` |
 
-2. **Cryptographic Analysis**
-   - Classical cipher implementation (Pigpen)
-   - Modern cryptographic systems (Fernet)
-   - Hash-based operations
+## Repository layout
 
-3. **Reverse Engineering**
-   - Binary disassembly techniques
-   - Hidden code path discovery
-   - String extraction methods
+```text
+ctf-manifest.json           Canonical machine-readable truth layer
+requirements.txt            Python dependencies for verification
+scripts/                    Executable solvers and streaming repository validator
+docs/                       Reproducibility and evidence-boundary documentation
+gate-0/ ... gate-7/          Canonical per-gate writeups and original artifacts
+assets/                      Historical/raw evidence copies
+```
 
-4. **Steganography**
-   - LSB (Least Significant Bit) techniques
-   - Hidden data extraction
-   - Archive password recovery
+Large artifacts are intentionally retained for provenance. Some files are duplicated in multiple folders; duplicates are not removed unless byte-identical duplication is verified and a canonical copy remains intact.
 
-5. **Forensic Analysis**
-   - Large-scale log processing
-   - Pattern recognition in noisy data
-   - Frequency analysis methods
+## Defensive scope
 
-### Methodology Insights
-- **Systematic Approach**: Each gate required methodical analysis
-- **Tool Selection**: Choosing the right tool for each challenge type
-- **Iterative Process**: Multiple attempts and refinements
-- **Documentation**: Recording findings and dead ends
-
----
-
-## 💡 Problem-Solving Strategies
-
-### General Approach
-1. **Reconnaissance**: Understand the challenge surface
-2. **Hypothesis Formation**: Create potential attack vectors
-3. **Systematic Testing**: Methodical validation of hypotheses
-4. **Documentation**: Record all findings and failures
-5. **Refinement**: Iterate based on results
-
-### Specific Techniques
-- **Pattern Recognition**: Identifying recurring elements
-- **Lateral Thinking**: Approaching problems from multiple angles
-- **Tool Combination**: Using multiple tools in sequence
-- **Background Knowledge**: Leveraging existing security concepts
-
----
-
-## 🏅 Achievements
-
-### Technical Achievements
-- ✅ **100% Completion**: All 7 gates solved
-- ✅ **First Place**: Topped the leaderboard
-- ✅ **Clean Solutions**: No hint usage required
-- ✅ **Complete Documentation**: Full methodology preserved
-
-### Personal Growth
-- Enhanced web security knowledge
-- Improved cryptographic analysis skills
-- Better understanding of reverse engineering
-- Strengthened forensic analysis capabilities
-- Developed systematic problem-solving approach
-
----
-
-## 🤝 Acknowledgments
-
-### Challenge Creators
-- **SSN College of Engineering** for organizing the CTF
-- **Event Organizers**: R Uthaya Murthy & Varghese K James
-- **GAIA Challenge Design**: Creative and well-structured problems
-
-### Tools & Resources
-- **Windsurf IDE**: Excellent development environment
-- **Cascade AI**: Valuable assistance in complex analysis
-- **Open Source Tools**: Quality security analysis tools
-- **Online Resources**: Documentation and tutorials
-
----
-
-## 📞 Contact
-
-- **GitHub**: [@srikrishnadeveloper](https://github.com/srikrishnadeveloper)
-- **Email**: srikrishna@example.com
-- **LinkedIn**: [Srikrishna Developer](https://linkedin.com/in/srikrishnadeveloper)
-
----
-
-## 📄 License
-
-This repository is shared for educational purposes. The content represents my personal approach to solving the CTF challenges and is intended to help others learn cybersecurity techniques.
-
----
-
-> **Note**: This repository contains complete solutions to the Seven Gates of Shells CTF. If you plan to attempt the challenge yourself, be aware of spoilers.
-
----
-
-**Happy Hacking! 🚀**
+These are post-event analyses of a completed student CTF. The writeups explain reasoning, validation, and artifact provenance. They must not be used as instructions for attacking live systems, bypassing real authorization controls, or probing infrastructure without authorization.

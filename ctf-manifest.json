@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "event": {
+    "name": "Seven Gates of Shell",
+    "solver": "Srikrishna",
+    "completion_evidence": {
+      "path": "gate question/final.png",
+      "sha256": "b5b6ca7f06620588dc0980a558fdd8145f1b665f8a8ab2e2cd52100ef0eb0c33",
+      "bytes": 229316,
+      "observed_text": "POINTS 3610 · TIME 002:40:32 · PROGRESS 8/8 SOLVED",
+      "meaning": "completion-screen evidence for all gates; the screen also says results will be announced after the competition"
+    },
+    "claims": {
+      "completion_time": {
+        "value": "2:40:32",
+        "status": "screenshot-evidenced",
+        "evidence": "gate question/final.png"
+      },
+      "leaderboard_rank_1": {
+        "status": "self-reported-not-screenshot-evidenced",
+        "note": "No leaderboard screenshot in the repository currently proves final rank."
+      }
+    }
+  },
+  "gates": [
+    {
+      "gate": 0,
+      "title": "Tutorial",
+      "canonical_flag": "iFound{b3110g414}",
+      "category": "Introduction",
+      "evidence_status": "narrative-writeup",
+      "reproducibility": "not-artifact-backed",
+      "writeup": "gate-0/README.md"
+    },
+    {
+      "gate": 1,
+      "title": "The Presentation Layer",
+      "canonical_flag": "iFound{1_4m_54n3}",
+      "category": "Web reconnaissance",
+      "evidence_status": "narrative-writeup",
+      "reproducibility": "not-artifact-backed",
+      "writeup": "gate-1/README.md"
+    },
+    {
+      "gate": 2,
+      "title": "The Quantum Scroll",
+      "canonical_flag": "iFound{5cr0ll_15_3mpty}",
+      "category": "Classical cryptography",
+      "evidence_status": "artifact-and-visual-evidence",
+      "reproducibility": "manual-visual-decoding",
+      "writeup": "gate-2/README.md",
+      "artifacts": ["gate-2/assets/Quantum_Scroll.png"]
+    },
+    {
+      "gate": 3,
+      "title": "The Extraction Vector",
+      "canonical_flag": "iFound{Sn3kym@dlad}",
+      "category": "Web exploitation / authorization bypass",
+      "evidence_status": "narrative-writeup",
+      "reproducibility": "not-artifact-backed",
+      "writeup": "gate-3/README.md"
+    },
+    {
+      "gate": 4,
+      "title": "Son of Gaia",
+      "canonical_flag": "iFound{v1cT0ryRoRoy@l3}",
+      "category": "Reverse engineering",
+      "evidence_status": "executable-artifact-proof",
+      "reproducibility": "scripts/solve_gate4.py",
+      "writeup": "gate-4/README.md",
+      "artifacts": ["gate-4/assets/son_of_gaia_assets/son_linux"]
+    },
+    {
+      "gate": 5,
+      "title": "The Signal and the Swarm",
+      "canonical_flag": "iFound{n33d13_1n_4_h4y54ck}",
+      "category": "Log analysis / forensics",
+      "evidence_status": "executable-artifact-proof",
+      "reproducibility": "scripts/solve_gate5.py",
+      "writeup": "gate-5/README.md",
+      "artifacts": ["gate-5/assets/swarm.log.txt", "image (2).png"]
+    },
+    {
+      "gate": 6,
+      "title": "Macro Illusion",
+      "canonical_flag": "iFound{w3_4r3_5m4r7_4p35}",
+      "category": "Steganography / encrypted archive",
+      "evidence_status": "executable-artifact-proof-plus-visual-transcription",
+      "reproducibility": "scripts/solve_gate6.py",
+      "writeup": "gate-6/README.md",
+      "artifacts": ["gate-6/assets/milkyway.png", "gate-6/assets/revelation.zip"],
+      "derived_artifacts": ["derived:telemetry_data.png"]
+    },
+    {
+      "gate": 7,
+      "title": "Neural Void",
+      "canonical_flag": "iFound{hum4n_l1f3_15_7r4um471c_y37_b34u71ful}",
+      "category": "Bytecode repair / cryptography / forensics",
+      "evidence_status": "executable-artifact-proof",
+      "reproducibility": "scripts/solve_gate7.py",
+      "writeup": "gate-7/README.md",
+      "artifacts": [
+        "gate-7/assets/Gate7_Payload/upload_core.pyc",
+        "gate-7/assets/Gate7_Payload/neural_void.bin",
+        "gate-7/assets/Gate7_Payload/bci_diagnostic.log"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "gate-2/assets/Quantum_Scroll.png",
+      "gate": 2,
+      "sha256": "5ac3ca65d918eec67dd82d0b51c4f3a5676c825c85641a38a25e655ea8fc7cf1",
+      "bytes": 2824955,
+      "purpose": "mirrored pigpen/leet flag image"
+    },
+    {
+      "path": "gate-4/assets/son_of_gaia_assets/son_linux",
+      "gate": 4,
+      "sha256": "cf49508b4aec01e80c33fe576f51e66013844124de8c3d9d2c8f259fb9cc820c",
+      "bytes": 16456,
+      "purpose": "Linux ELF binary with embedded off-by-one encoded flag bytes"
+    },
+    {
+      "path": "gate-5/assets/swarm.log.txt",
+      "gate": 5,
+      "sha256": "0497d74a7903afea88e8a076c5d1bdfb000b6fdfe16144f2d5bd1931aa53d4a4",
+      "bytes": 13341978,
+      "purpose": "synthetic nginx access log containing four quiet telemetry fragments"
+    },
+    {
+      "path": "gate-6/assets/milkyway.png",
+      "gate": 6,
+      "sha256": "8b8f946f16862382b7de718c2037a50272b7a75adcbe733301a9eb8627808fab",
+      "bytes": 1808536,
+      "purpose": "RGB least-significant-bit password carrier"
+    },
+    {
+      "path": "gate-6/assets/revelation.zip",
+      "gate": 6,
+      "sha256": "61f1f5defd1bb1f638135fff6859963d1bf32aeae72198dd998b9884829ebdf0",
+      "bytes": 5484,
+      "purpose": "ZipCrypto-encrypted archive containing the visible telemetry flag image"
+    },
+    {
+      "path": "gate-7/assets/Gate7_Payload/upload_core.pyc",
+      "gate": 7,
+      "sha256": "1412f816a7fb9b56255f7f31560a71bc689c33cfe83cd71c62547a949751f6d1",
+      "bytes": 1761,
+      "purpose": "Python 3.11 bytecode with the first four magic bytes wiped"
+    },
+    {
+      "path": "gate-7/assets/Gate7_Payload/neural_void.bin",
+      "gate": 7,
+      "sha256": "534efd8ae1d6083b7601fef4ad43ec2db0fad67469e89044f5a5bd3bc91be507",
+      "bytes": 44040192,
+      "purpose": "42 MiB asterisk-filled neural container whose SHA-256 replaces the placeholder VOID_HASH"
+    },
+    {
+      "path": "gate-7/assets/Gate7_Payload/bci_diagnostic.log",
+      "gate": 7,
+      "sha256": "dabe7725fd221dcf08590228ac59425839ad1479beccbec5775bdea74f1be665",
+      "bytes": 32622297,
+      "purpose": "large diagnostic log with 99 decoy WARN sequences and one fatal PIN line"
+    },
+    {
+      "path": "image (2).png",
+      "gate": 5,
+      "sha256": "4bb1bbb2da0fd92c5ac146f32db840ec31c7b13b91fba3e9aae74c4dfdaba2f0",
+      "bytes": 379903,
+      "purpose": "challenge-page screenshot describing the four quiet telemetry fragments"
+    }
+  ],
+  "derived_artifacts": [
+    {
+      "id": "derived:telemetry_data.png",
+      "source_archive": "gate-6/assets/revelation.zip",
+      "password": "I_Am_Awesome",
+      "member": "telemetry_data.png",
+      "sha256": "ed8c9b2be2b848f84af99cd7e9da9371506055ef797b6db1add7ae06dbf719df",
+      "bytes": 6696,
+      "visual_transcription": "iFound{w3_4r3_5m4r7_4p35}"
+    }
+  ]
+}
