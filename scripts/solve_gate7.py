@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import sys
+
+sys.dont_write_bytecode = True
 import base64
 import hashlib
 import json

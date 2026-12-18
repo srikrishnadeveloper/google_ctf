@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
-import py_compile
 import subprocess
 import sys
+
+sys.dont_write_bytecode = True
 import time
 from pathlib import Path
 
@@ -169,9 +170,9 @@ def main() -> int:
 
     for script in sorted((ROOT / "scripts").glob("*.py")):
         try:
-            py_compile.compile(str(script), doraise=True)
+            compile(script.read_text(encoding="utf-8"), str(script), "exec")
             report(True, f"python syntax: {script.name}")
-        except py_compile.PyCompileError as exc:
+        except SyntaxError as exc:
             report(False, f"python syntax: {script.name}", str(exc))
 
     elapsed = time.time() - started
