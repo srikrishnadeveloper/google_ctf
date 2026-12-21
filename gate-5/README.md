@@ -27,10 +27,12 @@ Executable counts:
 |---|---:|
 | total physical lines | 100,003 |
 | access entries | 100,000 |
-| unique request paths | 15 |
+| unique raw request targets | 17 |
+| unique endpoint paths, query stripped | 14 |
+| unparsed access rows | 0 |
 | quiet telemetry fragments | 4 |
 
-Most of the file is deliberately noisy scanning/probing traffic: static assets, health checks, environment-file probes, old application exploits, SQL-injection-looking requests, and scanner user agents. Those lines explain the challenge name but are not the signal.
+Most of the file is deliberately noisy scanning/probing traffic: static assets, health checks, environment-file probes, old application exploits, SQL-injection-looking requests, and scanner user agents. Those lines explain the challenge name but are not the signal. The raw malicious request targets can contain literal spaces; counting only space-free targets undercounts the file. The correct accounting is therefore 17 unique raw request targets, or 14 unique endpoint paths when query strings are stripped.
 
 ## Exact extraction
 
@@ -66,7 +68,9 @@ Expected core output:
 
 ```text
 lines: 100003 total / 100000 access entries
-unique request paths: 15
+unique raw request targets: 17
+unique endpoint paths (query stripped): 14
+unparsed access rows: 0
 decoded flag: iFound{n33d13_1n_4_h4y54ck}
 manifest match: True
 ```

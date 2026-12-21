@@ -13,13 +13,15 @@ from collections import Counter
 from ctf_common import artifact, gate, load_manifest, repo_path, sha256_file
 
 FRAGMENT_RE = re.compile(r"/telemetry/glyph\?attempt=(\d+)&fragment=([0-9a-fA-F]+)")
+REQUEST_RE = re.compile(r'"([A-Z]+) (.+) HTTP/[^" ]+"')
 
 
 def solve(log_path) -> dict:
     total_lines = 0
     access_entries = 0
     malformed_research_lines = 0
-    paths = Counter()
+    targets = Counter()
+    endpoint_paths = Counter()
     fragments = []
 
     with log_path.open("r", encoding="utf-8", errors="replace") as handle:
@@ -37,9 +39,11 @@ def solve(log_path) -> dict:
                     "fragment_hex": fragment.group(2).lower(),
                 })
 
-            request = re.search(r'"([A-Z]+) ([^" ]+)(?: HTTP/[^"]*)?"', line)
+            request = REQUEST_RE.search(line)
             if request:
-                paths[request.group(2)] += 1
+                target = request.group(2)
+                targets[target] += 1
+                endpoint_paths[target.split("?", 1)[0]] += 1
             elif line and not line.startswith("#"):
                 malformed_research_lines += 1
 
@@ -58,8 +62,9 @@ def solve(log_path) -> dict:
         "total_lines": total_lines,
         "access_entries": access_entries,
         "unparsed_access_lines": malformed_research_lines,
-        "unique_paths": len(paths),
-        "top_paths": paths.most_common(8),
+        "unique_paths": len(targets),
+        "unique_endpoint_paths": len(endpoint_paths),
+        "top_paths": targets.most_common(8),
         "fragment_count": len(fragments),
         "fragments": fragments,
         "combined_hex": combined_hex,
@@ -89,7 +94,9 @@ def main() -> int:
     else:
         print(f"artifact: {path}")
         print(f"lines: {result['total_lines']} total / {result['access_entries']} access entries")
-        print(f"unique request paths: {result['unique_paths']}")
+        print(f"unique raw request targets: {result['unique_paths']}")
+        print(f"unique endpoint paths (query stripped): {result['unique_endpoint_paths']}")
+        print(f"unparsed access rows: {result['unparsed_access_lines']}")
         print("quiet telemetry fragments:")
         for item in result["fragments"]:
             print(f"  attempt {item['attempt']} line {item['line']}: {item['fragment_hex']}")

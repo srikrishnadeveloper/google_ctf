@@ -83,7 +83,9 @@ Expected core output:
 
 ```text
 lines: 100003 total / 100000 access entries
-unique request paths: 15
+unique raw request targets: 17
+unique endpoint paths (query stripped): 14
+unparsed access rows: 0
 quiet telemetry fragments:
   attempt 1 line 13136: 69466f756e647b
   attempt 2 line 19442: 6e33336431335f
@@ -97,7 +99,7 @@ Reasoning:
 
 1. The file is a synthetic nginx access log, not a custom 1.2-million-line telemetry database.
 2. The challenge screenshot [`image (2).png`](../image%20(2).png) says the token is fragmented into four pieces in a quiet sequential telemetry channel.
-3. Most noisy requests are bot-like scans, 403/500 alarms, outdated exploit probes, static assets, and health checks. They are distractions.
+3. Most noisy requests are bot-like scans, 403/500 alarms, outdated exploit probes, static assets, and health checks. They are distractions. Raw malicious request targets can contain spaces, so target accounting must parse the full target through the final `HTTP/` token rather than stopping at the first space.
 4. Exactly four lines contain `/telemetry/glyph?attempt=N&fragment=HEX`.
 5. Ordering by `attempt`, concatenating the hex fragments, and decoding ASCII yields the canonical flag.
 

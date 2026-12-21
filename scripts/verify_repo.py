@@ -114,7 +114,11 @@ def main() -> int:
     report(g5["plaintext"] == gate(manifest, 5)["canonical_flag"], "Gate 5 solver flag", g5["plaintext"])
     report(g5["fragment_count"] == 4, "Gate 5 four quiet fragments", str(g5["fragment_count"]))
     report(g5["access_entries"] == 100000, "Gate 5 access-entry count", str(g5["access_entries"]))
-    report(g5["unique_paths"] == 15, "Gate 5 unique-path count", str(g5["unique_paths"]))
+    report(
+        g5["unique_paths"] == 17 and g5["unique_endpoint_paths"] == 14 and g5["unparsed_access_lines"] == 0,
+        "Gate 5 request-target accounting",
+        f"{g5['unique_paths']} raw targets / {g5['unique_endpoint_paths']} endpoint paths / {g5['unparsed_access_lines']} unparsed rows",
+    )
 
     g6 = run_solver("solve_gate6.py")
     report(g6["password"] == "I_Am_Awesome", "Gate 6 hidden archive password", g6["password"])
